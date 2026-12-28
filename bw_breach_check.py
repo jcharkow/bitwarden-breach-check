@@ -146,7 +146,7 @@ def audit(logins):
 
 def main():
     sys.stdout.reconfigure(errors="replace")
-    bw = shutil.which("bw")
+    bw = shutil.which(sys.argv[1] if len(sys.argv) > 1 else "bw")
     if not bw:
         print("Error: the Bitwarden CLI (bw) was not found. See README.md.", file=sys.stderr)
         return 2
