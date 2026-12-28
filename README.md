@@ -34,7 +34,7 @@ Without uv, follow all the steps below.
 
 ## Setup (once)
 
-You need Python 3.10 or newer (`python3 --version`) and the official Bitwarden CLI, `bw`.
+You need Python 3.11 or newer (`python3 --version`) and the official Bitwarden CLI, `bw`.
 
 ### 1. Download the Bitwarden CLI
 

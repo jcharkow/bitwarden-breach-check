@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # ///
 """List Bitwarden logins whose passwords are breached or reused.
 
@@ -12,6 +12,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -105,7 +106,10 @@ def breach_count(digest):
             if attempt == 2:
                 raise AuditError("Could not reach the Pwned Passwords API.") from None
             time.sleep(2**attempt)
-    for line in body.splitlines():
+    lines = body.splitlines()
+    if not lines or not all(re.fullmatch(r"[0-9A-F]{35}:[0-9]+", line) for line in lines):
+        raise AuditError("Unexpected reply from the Pwned Passwords API.")
+    for line in lines:
         candidate, _, count = line.partition(":")
         if candidate == suffix:
             return int(count)
