@@ -153,6 +153,8 @@ def main():
     try:
         logins = read_logins(bw)
         print("Vault locked.")
+        if not logins:
+            raise AuditError("bw returned no logins with passwords.")
         return 1 if audit(logins) else 0
     except AuditError as error:
         print(f"Error: {error} The check did NOT complete.", file=sys.stderr)

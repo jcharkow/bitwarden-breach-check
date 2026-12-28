@@ -140,6 +140,7 @@ Exit codes: `0` nothing found, `1` something found, `2` did not complete.
 
 - Weak passwords that are neither breached nor reused.
 - Archived items, items in the trash, and passwords kept in notes or custom fields.
+- Items `bw` can't decrypt, and shared items whose password your organization hides from you. `bw` gives no warning about either.
 - Whether your email address appears in a breach. Bitwarden's free Data Breach report does that.
 
 If you belong to a Bitwarden organization, its event log may record shared items as viewed.
