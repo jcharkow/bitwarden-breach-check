@@ -30,6 +30,8 @@ sh run.sh
 
 `COMMIT` in `run.sh` pins one exact version of the script, so later changes to this repo can't change what you run. To update, review the new version of `bw_breach_check.py`, then set `COMMIT` to its full commit hash. Avoid setting it to `main`: that would run whatever is there at the time.
 
+If `bw` isn't on your `PATH`, set `BW` in `run.sh` to its full path, e.g. `BW="$HOME/Downloads/bw"`.
+
 Without uv, follow all the steps below.
 
 ## Setup (once)
@@ -105,7 +107,7 @@ python3 -m unittest -v
 python3 bw_breach_check.py
 ```
 
-On Windows, use `py bw_breach_check.py`.
+On Windows, use `py bw_breach_check.py`. If `bw` isn't on your `PATH`, add its full path at the end: `python3 bw_breach_check.py /path/to/bw`.
 
 `bw` asks for your master password. The script reads the vault, locks it, and then checks the passwords one at a time, so a large vault can take a few minutes.
 
