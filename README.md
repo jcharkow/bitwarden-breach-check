@@ -20,6 +20,18 @@ REUSED: 1 password(s)
     Wiki (me@example.com)
 ```
 
+## Quick start (with uv)
+
+First install and log in to the Bitwarden CLI ([setup steps 1-4](#setup-once)). Then, with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, this one command replaces step 5 and "Run it", with no clone and no Python setup:
+
+```bash
+uv run https://raw.githubusercontent.com/jcharkow/bitwarden-breach-check/b567712dcee564b3464444b0036d356c15aeecf9/bw_breach_check.py
+```
+
+The long code in the URL pins one exact version, so later changes to this repo can't change what you run. Open the URL in a browser to read the script first. Avoid replacing the code with `main`: that would run whatever is there at the time.
+
+Without uv, follow all the steps below.
+
 ## Setup (once)
 
 You need Python 3.10 or newer (`python3 --version`) and the official Bitwarden CLI, `bw`.
