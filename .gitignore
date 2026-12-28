@@ -1,0 +1,8 @@
+# Backstop: vault exports and saved reports must never be committed
+*.json
+*.csv
+*.txt
+*.log
+*.zip
+.env*
+__pycache__/
