@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# ///
 """List Bitwarden logins whose passwords are breached or reused.
 
 Coded with Claude Opus 5.6 (claude-opus-5-6). Python standard library only.
